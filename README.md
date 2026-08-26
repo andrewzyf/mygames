@@ -1,4 +1,4 @@
-# Azy's Game Portfolio
+# Azy's Game Portfolio by Azy
 
 A premium, responsive portfolio website showcasing my web-based game projects, clones, and complete game listings. This site is automatically deployed and hosted via Vercel.
 
