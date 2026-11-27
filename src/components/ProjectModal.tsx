@@ -3,15 +3,16 @@ import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowUpRight,
   CheckCircle2,
+  Film,
   Github,
   Globe,
   Images,
-  Play,
   Smartphone,
   Sparkles,
   X,
 } from 'lucide-react';
 import type { Project } from '../data/projects';
+import { DemoReelPlayer } from './DemoReelPlayer';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -19,14 +20,12 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
-  const [viewMode, setViewMode] = useState<'gallery' | 'live'>('gallery');
+  const [viewMode, setViewMode] = useState<'video' | 'photos'>('video');
   const [activeShot, setActiveShot] = useState(0);
-  const [iframeLoaded, setIframeLoaded] = useState(false);
 
   useEffect(() => {
-    setViewMode('gallery');
+    setViewMode('video');
     setActiveShot(0);
-    setIframeLoaded(false);
   }, [project?.id]);
 
   useEffect(() => {
@@ -130,45 +129,44 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             </div>
 
-            {/* Media Stage: Screenshots + Interactive Live Preview */}
+            {/* Media Stage: Short Demo Video + Photos */}
             <div className="p-5 sm:p-7">
-              {/* Mode Switcher */}
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="inline-flex items-center p-1 rounded-full bg-white/[0.05] border border-white/[0.08]">
                   <button
                     type="button"
-                    onClick={() => setViewMode('gallery')}
+                    onClick={() => setViewMode('video')}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                      viewMode === 'gallery'
+                      viewMode === 'video'
+                        ? 'bg-white text-[#050506]'
+                        : 'text-[#9A9FA8] hover:text-white'
+                    }`}
+                  >
+                    <Film className="h-3.5 w-3.5" />
+                    <span>Demo Video</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('photos')}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                      viewMode === 'photos'
                         ? 'bg-white text-[#050506]'
                         : 'text-[#9A9FA8] hover:text-white'
                     }`}
                   >
                     <Images className="h-3.5 w-3.5" />
-                    <span>Preview</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('live')}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                      viewMode === 'live'
-                        ? 'bg-white text-[#050506]'
-                        : 'text-[#9A9FA8] hover:text-white'
-                    }`}
-                  >
-                    <Play className="h-3.5 w-3.5" />
-                    <span>Interactive Live</span>
+                    <span>Photos{shots.length > 1 ? ` (${shots.length})` : ''}</span>
                   </button>
                 </div>
 
-                {shots.length > 1 && viewMode === 'gallery' && (
+                {shots.length > 1 && viewMode === 'photos' && (
                   <div className="flex items-center gap-2">
                     {shots.map((shot, idx) => (
                       <button
                         key={shot}
                         type="button"
                         onClick={() => setActiveShot(idx)}
-                        aria-label={`Screenshot ${idx + 1}`}
+                        aria-label={`Photo ${idx + 1}`}
                         className={`h-10 w-16 rounded-lg overflow-hidden border transition-all cursor-pointer ${
                           activeShot === idx
                             ? 'border-[#5E6AD2] ring-2 ring-[#5E6AD2]/40'
@@ -186,38 +184,22 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 )}
               </div>
 
-              {/* 16:9 App Store Showcase Frame */}
-              <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#121218] border border-white/[0.1]">
-                {viewMode === 'gallery' ? (
+              {/* 16:9 Stage */}
+              {viewMode === 'video' ? (
+                <DemoReelPlayer project={project} shots={shots} />
+              ) : (
+                <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#121218] border border-white/[0.1]">
                   <motion.img
                     key={shots[activeShot]}
                     src={shots[activeShot]}
-                    alt={`${project.name} preview ${activeShot + 1}`}
+                    alt={`${project.name} photo ${activeShot + 1}`}
                     initial={{ opacity: 0, scale: 1.02 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                     className="h-full w-full object-cover object-top"
                   />
-                ) : (
-                  <div className="relative h-full w-full">
-                    {!iframeLoaded && (
-                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#0C0C10] text-[#9A9FA8]">
-                        <div className="h-6 w-6 rounded-full border-2 border-[#5E6AD2] border-t-transparent animate-spin" />
-                        <span className="font-mono text-xs">
-                          Loading live preview…
-                        </span>
-                      </div>
-                    )}
-                    <iframe
-                      src={project.url}
-                      title={`${project.name} interactive preview`}
-                      onLoad={() => setIframeLoaded(true)}
-                      className="h-full w-full border-0 bg-black"
-                      allow="fullscreen; autoplay"
-                    />
-                  </div>
-                )}
-              </div>
+                </div>
+              )}
 
               {/* Description & App Store Highlights */}
               <div className="mt-6 grid grid-cols-1 md:grid-cols-12 gap-6">
