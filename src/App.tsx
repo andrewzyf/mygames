@@ -1,18 +1,48 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { ArrowUpRight, Github, ChevronDown } from 'lucide-react';
 import {
   ARCHIVE_PROJECTS,
-  CATEGORIES,
+  CATEGORY_ROUTES,
   GITHUB_PROFILE,
+  PATH_TO_CATEGORY,
   PROJECTS,
   type FilterCategory,
+  type Project,
 } from './data/projects';
 import { FeaturedCard } from './components/FeaturedCard';
 import { ProjectCard } from './components/ProjectCard';
+import { ProjectModal } from './components/ProjectModal';
+
+function parseLocation(): {
+  category: FilterCategory;
+  projectId: string | null;
+} {
+  const rawPath = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  if (rawPath.startsWith('/project/')) {
+    const id = rawPath.slice('/project/'.length);
+    return { category: 'All', projectId: id || null };
+  }
+  return {
+    category: PATH_TO_CATEGORY[rawPath] ?? 'All',
+    projectId: null,
+  };
+}
+
+function getPathForCategory(category: FilterCategory): string {
+  return (
+    CATEGORY_ROUTES.find((r) => r.category === category)?.path ?? '/'
+  );
+}
 
 export function App() {
-  const [activeCategory, setActiveCategory] = useState<FilterCategory>('All');
+  const initial = useMemo(() => parseLocation(), []);
+  const [activeCategory, setActiveCategory] = useState<FilterCategory>(
+    initial.category
+  );
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
+    initial.projectId
+  );
   const [archiveOpen, setArchiveOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
@@ -21,6 +51,46 @@ export function App() {
     damping: 30,
     restDelta: 0.001,
   });
+
+  useEffect(() => {
+    const onPopState = () => {
+      const parsed = parseLocation();
+      setActiveCategory(parsed.category);
+      setSelectedProjectId(parsed.projectId);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const handleSelectCategory = useCallback((category: FilterCategory) => {
+    setActiveCategory(category);
+    setSelectedProjectId(null);
+    const nextPath = getPathForCategory(category);
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState(null, '', nextPath);
+    }
+  }, []);
+
+  const handleOpenProject = useCallback((project: Project) => {
+    setSelectedProjectId(project.id);
+    const nextPath = `/project/${project.id}`;
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState(null, '', nextPath);
+    }
+  }, []);
+
+  const handleCloseProject = useCallback(() => {
+    setSelectedProjectId(null);
+    const fallbackPath = getPathForCategory(activeCategory);
+    if (window.location.pathname !== fallbackPath) {
+      window.history.pushState(null, '', fallbackPath);
+    }
+  }, [activeCategory]);
+
+  const selectedProject = useMemo(
+    () => PROJECTS.find((p) => p.id === selectedProjectId) ?? null,
+    [selectedProjectId]
+  );
 
   const featuredProject = useMemo(
     () => PROJECTS.find((p) => p.featured),
@@ -58,45 +128,69 @@ export function App() {
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] text-white leading-[1.02]"
             >
-              Azy Showcase
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleSelectCategory('All');
+                }}
+                className="focus:outline-none"
+              >
+                Azy Showcase
+              </a>
             </motion.h1>
           </div>
 
+          {/* Eye-Catching @andrewzyf GitHub CTA */}
           <motion.a
             href={GITHUB_PROFILE.url}
             target="_blank"
             rel="noopener noreferrer"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            whileHover={{ y: -2 }}
+            whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
-            transition={{ duration: 0.4, delay: 0.08 }}
-            className="group inline-flex items-center gap-2.5 min-h-[44px] px-4 py-2 rounded-full bg-[#0C0C0F] border border-white/[0.1] hover:border-white/[0.25] transition-colors"
+            transition={{ type: 'spring', stiffness: 380, damping: 26 }}
+            className="group relative inline-flex rounded-full p-[1.5px] bg-gradient-to-r from-[#5E6AD2] via-[#9BA5FF] to-[#5E6AD2] shadow-[0_0_28px_rgba(94,106,210,0.38)] hover:shadow-[0_0_38px_rgba(94,106,210,0.6)] transition-shadow"
           >
-            <Github className="h-5 w-5 text-white" />
-            <span className="font-mono text-sm sm:text-base font-medium text-[#F4F4F6]">
-              {GITHUB_PROFILE.handle}
+            <span className="inline-flex items-center gap-3 min-h-[46px] px-5 py-2 rounded-full bg-[#0B0C14] group-hover:bg-[#111322] transition-colors">
+              <span className="relative flex h-2.5 w-2.5 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
+              </span>
+              <Github className="h-5 w-5 text-white" />
+              <span className="flex flex-col leading-none">
+                <span className="font-mono text-sm sm:text-base font-semibold text-white">
+                  {GITHUB_PROFILE.handle}
+                </span>
+                <span className="text-[10.5px] font-medium text-[#A5B0FF] mt-0.5">
+                  GitHub Profile
+                </span>
+              </span>
+              <ArrowUpRight className="h-4.5 w-4.5 text-[#A5B0FF] group-hover:text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
-            <ArrowUpRight className="h-4 w-4 text-[#9A9FA8] group-hover:text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </motion.a>
         </div>
       </header>
 
-      {/* Sticky Touch-Friendly Category Bar (Mobile, iPad, Desktop) */}
+      {/* Sticky Touch-Friendly Category Sub-Routes Bar */}
       <nav
         aria-label="Project categories"
         className="sticky top-0 z-30 bg-[#050506]/85 backdrop-blur-xl border-y border-white/[0.07]"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-            {CATEGORIES.map((category) => {
+            {CATEGORY_ROUTES.map(({ category, path, label }) => {
               const isActive = activeCategory === category;
               return (
-                <button
+                <a
                   key={category}
-                  type="button"
-                  onClick={() => setActiveCategory(category)}
-                  className={`relative shrink-0 min-h-[42px] px-4 sm:px-5 rounded-full text-sm sm:text-base font-semibold transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5E6AD2] ${
+                  href={path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectCategory(category);
+                  }}
+                  className={`relative shrink-0 inline-flex items-center min-h-[42px] px-4 sm:px-5 rounded-full text-sm sm:text-base font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5E6AD2] ${
                     isActive
                       ? 'text-[#050506]'
                       : 'text-[#9A9FA8] hover:text-white'
@@ -113,8 +207,8 @@ export function App() {
                       className="absolute inset-0 rounded-full bg-white"
                     />
                   )}
-                  <span className="relative z-10">{category}</span>
-                </button>
+                  <span className="relative z-10">{label}</span>
+                </a>
               );
             })}
           </div>
@@ -126,7 +220,11 @@ export function App() {
         {/* Featured Spotlight: Endrue */}
         <AnimatePresence mode="popLayout">
           {showFeatured && featuredProject && (
-            <FeaturedCard key="featured-endrue" project={featuredProject} />
+            <FeaturedCard
+              key="featured-endrue"
+              project={featuredProject}
+              onSelect={handleOpenProject}
+            />
           )}
         </AnimatePresence>
 
@@ -137,7 +235,12 @@ export function App() {
         >
           <AnimatePresence mode="popLayout">
             {gridProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                onSelect={handleOpenProject}
+              />
             ))}
           </AnimatePresence>
         </motion.div>
@@ -210,7 +313,7 @@ export function App() {
             href={GITHUB_PROFILE.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 font-mono text-sm text-[#9A9FA8] hover:text-white transition-colors"
+            className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#5E6AD2]/15 border border-[#5E6AD2]/40 font-mono text-sm font-medium text-[#C3CAFF] hover:text-white hover:bg-[#5E6AD2]/25 transition-colors"
           >
             <Github className="h-4 w-4" />
             <span>{GITHUB_PROFILE.handle}</span>
@@ -218,6 +321,9 @@ export function App() {
           </a>
         </div>
       </footer>
+
+      {/* App Store Style Project Detail Modal */}
+      <ProjectModal project={selectedProject} onClose={handleCloseProject} />
     </div>
   );
 }

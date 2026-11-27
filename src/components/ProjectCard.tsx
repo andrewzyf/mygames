@@ -5,9 +5,10 @@ import type { Project } from '../data/projects';
 interface ProjectCardProps {
   project: Project;
   index: number;
+  onSelect: (project: Project) => void;
 }
 
-export function ProjectCard({ project, index }: ProjectCardProps) {
+export function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
   return (
     <motion.article
       layout
@@ -20,7 +21,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         type: 'spring',
         stiffness: 320,
         damping: 26,
-        delay: Math.min(index * 0.025, 0.2),
+        delay: Math.min(index * 0.02, 0.18),
       }}
       className="group relative flex flex-col rounded-2xl bg-[#0C0C0F] border border-white/[0.08] hover:border-white/[0.22] transition-colors duration-200 overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.4)]"
     >
@@ -44,15 +45,14 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       {/* Minimal Bold Caption Row */}
       <div className="flex items-center justify-between gap-2.5 px-4 py-3.5 sm:px-4 sm:py-4">
         <h3 className="text-lg sm:text-[20px] font-semibold tracking-[-0.02em] text-[#F4F4F6] group-hover:text-white leading-tight truncate">
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open ${project.name}`}
-            className="after:absolute after:inset-0 after:z-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5E6AD2] rounded-sm"
+          <button
+            type="button"
+            onClick={() => onSelect(project)}
+            aria-label={`Preview ${project.name}`}
+            className="text-left after:absolute after:inset-0 after:z-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5E6AD2] rounded-sm"
           >
             {project.name}
-          </a>
+          </button>
         </h3>
 
         <div className="flex items-center gap-1.5 shrink-0">

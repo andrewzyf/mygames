@@ -4,9 +4,10 @@ import type { Project } from '../data/projects';
 
 interface FeaturedCardProps {
   project: Project;
+  onSelect: (project: Project) => void;
 }
 
-export function FeaturedCard({ project }: FeaturedCardProps) {
+export function FeaturedCard({ project, onSelect }: FeaturedCardProps) {
   return (
     <motion.section
       layout
@@ -17,14 +18,13 @@ export function FeaturedCard({ project }: FeaturedCardProps) {
       aria-label="Featured project"
       className="mb-6 sm:mb-8"
     >
-      <motion.a
-        href={project.url}
-        target="_blank"
-        rel="noopener noreferrer"
+      <motion.button
+        type="button"
+        onClick={() => onSelect(project)}
         whileHover={{ y: -3 }}
         whileTap={{ scale: 0.99 }}
         transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-        className="group relative grid grid-cols-1 md:grid-cols-12 items-center rounded-2xl bg-[#0C0C0F] border border-[#5E6AD2]/35 hover:border-[#5E6AD2]/75 transition-colors duration-200 overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5E6AD2]"
+        className="group relative w-full text-left grid grid-cols-1 md:grid-cols-12 items-center rounded-2xl bg-[#0C0C0F] border border-[#5E6AD2]/35 hover:border-[#5E6AD2]/75 transition-colors duration-200 overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.45)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5E6AD2]"
       >
         {/* Subtle top highlight line */}
         <div
@@ -54,7 +54,7 @@ export function FeaturedCard({ project }: FeaturedCardProps) {
               {project.name}
             </h2>
             <p className="mt-2 text-base sm:text-lg text-[#A1A6B0] font-medium">
-              Days, goals &amp; notes in one calm place.
+              {project.tagline}
             </p>
           </div>
 
@@ -65,7 +65,7 @@ export function FeaturedCard({ project }: FeaturedCardProps) {
             <ArrowUpRight className="h-6 w-6 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </div>
-      </motion.a>
+      </motion.button>
     </motion.section>
   );
 }
