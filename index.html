@@ -1,213 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Azy's Game Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --bg-deep: #020203;
-            --bg-base: #050506;
-            --bg-elevated: #0a0a0c;
-            --surface: rgba(255, 255, 255, 0.04);
-            --surface-hover: rgba(255, 255, 255, 0.08);
-            --foreground: #EDEDEF;
-            --foreground-muted: #8A8F98;
-            --accent: #5E6AD2;
-            --accent-bright: #6872D9;
-            --accent-glow: rgba(94, 106, 210, 0.15);
-            --border-default: rgba(255, 255, 255, 0.06);
-            --border-hover: rgba(255, 255, 255, 0.12);
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-base);
-            color: var(--foreground);
-            overflow-x: hidden;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(1deg); }
-        }
-        .blob {
-            animation: float 10s ease-in-out infinite;
-        }
-
-        /* Glass Card with Depth */
-        .glass-card {
-            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--border-default);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02), 0 4px 24px rgba(0, 0, 0, 0.6);
-        }
-        .glass-card:hover {
-            border-color: rgba(94, 106, 210, 0.3);
-            transform: translateY(-4px);
-            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 12px 40px rgba(0, 0, 0, 0.7), 0 0 60px rgba(94, 106, 210, 0.08);
-        }
-
-        /* Highlight border for Featured Card */
-        .featured-card {
-            border: 1px solid rgba(94, 106, 210, 0.4);
-            box-shadow: 0 0 0 1px rgba(94, 106, 210, 0.1), 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 40px rgba(94, 106, 210, 0.05);
-        }
-        .featured-card:hover {
-            border-color: rgba(94, 106, 210, 0.7);
-            box-shadow: 0 0 0 1px rgba(94, 106, 210, 0.2), 0 16px 48px rgba(0, 0, 0, 0.8), 0 0 80px rgba(94, 106, 210, 0.15);
-        }
-
-        /* Primary glow button styles */
-        .btn-primary {
-            background-color: var(--accent);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 0 0 1px rgba(94, 106, 210, 0.2), 0 4px 12px rgba(94, 106, 210, 0.15);
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .btn-primary:hover {
-            background-color: var(--accent-bright);
-            box-shadow: 0 0 0 1px rgba(94, 106, 210, 0.4), 0 8px 24px rgba(94, 106, 210, 0.3);
-            transform: translateY(-1px);
-        }
-        .btn-primary:active {
-            transform: translateY(0) scale(0.98);
-        }
-
-        /* Secondary subtle button styles */
-        .btn-secondary {
-            background-color: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border-default);
-            color: var(--foreground);
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .btn-secondary:hover {
-            background-color: rgba(255, 255, 255, 0.08);
-            border-color: var(--border-hover);
-            color: #fff;
-            transform: translateY(-1px);
-        }
-        .btn-secondary:active {
-            transform: translateY(0) scale(0.98);
-        }
-    </style>
-</head>
-<body class="min-h-screen">
-
-    <!-- Ambient Background Lighting -->
-    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[1000px] bg-[#5E6AD2] opacity-[0.12] blur-[160px] rounded-full blob"></div>
-        <div class="absolute -bottom-40 left-10 w-[600px] h-[600px] bg-indigo-500 opacity-[0.08] blur-[140px] rounded-full blob" style="animation-delay: -3s;"></div>
-    </div>
-
-    <main class="relative z-10 container max-w-xl mx-auto px-6 py-24 flex flex-col items-center text-center">
-        
-        <!-- Header Section -->
-        <h1 class="text-4xl md:text-5xl font-semibold tracking-[-0.03em] bg-gradient-to-b from-white via-white/95 to-white/70 bg-clip-text text-transparent mb-4">
-            Azy's Game Portfolio
-        </h1>
-        <p class="text-base text-[#8A8F98] max-w-sm mb-10">
-            Interactive web-based projects and prototypes.
-        </p>
-
-        <!-- Documentation Button Link -->
-        <a href="https://docs.google.com/document/d/1gcKyPsSQbXgGMzxX80ETxZGlkED61dBwJUC7yfzgcdU/edit?tab=t.0" 
-           target="_blank"
-           class="mb-14 px-5 py-2 rounded-full border border-[#5E6AD2]/30 bg-[#5E6AD2]/10 text-xs font-semibold tracking-wider text-[#98A1F2] hover:bg-[#5E6AD2]/20 hover:border-[#5E6AD2]/50 transition-all uppercase">
-            View Full Documentation
-        </a>
-
-        <!-- Project List Container -->
-        <div class="w-full space-y-5">
-            
-            <!-- FEATURED GAME: Butterfly Chaos -->
-            <div class="glass-card featured-card rounded-2xl p-6 flex flex-col items-center relative overflow-hidden">
-                <span class="absolute top-4 right-4 bg-[#5E6AD2]/10 border border-[#5E6AD2]/30 text-[#98A1F2] text-[10px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                    Featured Game
-                </span>
-                <h3 class="text-xl font-semibold tracking-tight text-white mt-2 mb-1">Butterfly Chaos</h3>
-                <p class="text-xs text-[#8A8F98] mb-5">Latest Release</p>
-                <a href="https://butterflychaos.vercel.app/" target="_blank" class="btn-primary block w-full py-3 rounded-xl text-sm font-medium text-white text-center">
-                    Play
-                </a>
-            </div>
-
-            <!-- Clash Royale Clone -->
-            <div class="glass-card rounded-2xl p-6 flex flex-col items-center">
-                <h3 class="text-lg font-semibold tracking-tight text-white mb-4">Clash Royale Clone</h3>
-                <a href="https://clashroyale-nu.vercel.app/" target="_blank" class="btn-primary block w-full py-3 rounded-xl text-sm font-medium text-white text-center">
-                    Play
-                </a>
-            </div>
-
-            <!-- Minecraft 1.0 -->
-            <div class="glass-card rounded-2xl p-6 flex flex-col items-center">
-                <h3 class="text-lg font-semibold tracking-tight text-white mb-2">Minecraft 1.0</h3>
-                <p class="text-xs text-[#8A8F98] mb-4">Legacy version</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
-                    <a href="https://minecraft-ashy-rho.vercel.app/" target="_blank" class="btn-secondary py-3 rounded-xl text-sm font-medium text-center">
-                        PC Version
-                    </a>
-                    <div class="flex flex-col items-center w-full">
-                        <a href="https://minecraftmobile.vercel.app/" target="_blank" class="btn-secondary py-3 rounded-xl text-sm font-medium text-center w-full">
-                            Mobile Version
-                        </a>
-                        <p class="text-[10px] text-[#8A8F98] mt-1.5 font-medium">Still working on this mobile version</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Minecraft 2.0 -->
-            <div class="glass-card rounded-2xl p-6 flex flex-col items-center">
-                <h3 class="text-lg font-semibold tracking-tight text-white mb-2">Minecraft 2.0</h3>
-                <p class="text-xs text-[#8A8F98] mb-4">Full version with save support</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
-                    <a href="https://minecraft2-alpha.vercel.app/" target="_blank" class="btn-secondary py-3 rounded-xl text-sm font-medium text-center">
-                        PC Version
-                    </a>
-                    <div class="flex flex-col items-center w-full">
-                        <a href="https://minecraft2mobile.vercel.app/" target="_blank" class="btn-secondary py-3 rounded-xl text-sm font-medium text-center w-full">
-                            Mobile Version
-                        </a>
-                        <p class="text-[10px] text-[#8A8F98] mt-1.5 font-medium">Still working on this mobile version</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Spiderman Webrunner -->
-            <div class="glass-card rounded-2xl p-6 flex flex-col items-center">
-                <h3 class="text-lg font-semibold tracking-tight text-white mb-4">Spiderman Webrunner</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
-                    <a href="https://spiderman-dusky.vercel.app/" target="_blank" class="btn-secondary py-3 rounded-xl text-sm font-medium text-center">
-                        PC Version
-                    </a>
-                    <a href="https://spidermanmobile.vercel.app/" target="_blank" class="btn-secondary py-3 rounded-xl text-sm font-medium text-center">
-                        Mobile Version
-                    </a>
-                </div>
-            </div>
-
-            <!-- Fortify -->
-            <div class="glass-card rounded-2xl p-6 flex flex-col items-center">
-                <h3 class="text-lg font-semibold tracking-tight text-white mb-4">Fortify</h3>
-                <a href="https://fortify-six-eta.vercel.app/" target="_blank" class="btn-primary block w-full py-3 rounded-xl text-sm font-medium text-white text-center">
-                    Play
-                </a>
-            </div>
-            
-        </div>
-
-        <!-- Footer -->
-        <footer class="mt-20 pt-8 w-full border-t border-white/[0.04]">
-            <a href="https://github.com/andrewzyf" target="_blank" class="text-xs text-[#8A8F98] hover:text-[#EDEDEF] transition-colors tracking-wide">
-                GitHub Repository
-            </a>
-        </footer>
-    </main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Azy Showcase — Games, 3D Experiments, Web Apps &amp; AI Tools</title>
+    <meta
+      name="description"
+      content="Editorial catalog of live web apps, 3D browser games, AI tools, and interactive experiments built by Azy (@andrewzyf)."
+    />
+    <meta property="og:title" content="Azy Showcase" />
+    <meta
+      property="og:description"
+      content="Live web apps, 3D browser games, AI tools, and interactive experiments by @andrewzyf."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111111'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-size='15' font-weight='700' fill='%23FFFFFF'%3EA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#5E6AD2]/15 selection:text-[#111111]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
