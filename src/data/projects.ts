@@ -163,6 +163,42 @@ export const PROJECTS: Project[] = [
     hostLabel: 'marineford-five.vercel.app',
   },
   {
+    id: 'water7',
+    name: 'Water 7',
+    description:
+      'Walkable 3D recreation of One Piece’s Water 7 canal city with docks, bridges, street lamps, and Yagara Bulls.',
+    category: 'Games & 3D',
+    stack: ['Three.js', 'WebGL', 'HTML5'],
+    url: 'https://andrewzyf.github.io/water7/',
+    githubUrl: 'https://github.com/andrewzyf/water7',
+    preview: '/previews/water7.jpg',
+    hostLabel: 'andrewzyf.github.io/water7',
+  },
+  {
+    id: 'enieslobby',
+    name: 'Enies Lobby',
+    description:
+      'Walkable 3D recreation of One Piece’s judicial island suspended above the swirling ocean waterfall.',
+    category: 'Games & 3D',
+    stack: ['Three.js', 'WebGL', 'HTML5'],
+    url: 'https://andrewzyf.github.io/enieslobby/',
+    githubUrl: 'https://github.com/andrewzyf/enieslobby',
+    preview: '/previews/enieslobby.jpg',
+    hostLabel: 'andrewzyf.github.io/enieslobby',
+  },
+  {
+    id: 'namemash',
+    name: 'NameMash',
+    description:
+      'Real-time pairwise Elo ranking platform for names, fictional characters, and brand contenders.',
+    category: 'Web Apps',
+    stack: ['React', 'Supabase', 'Vite'],
+    url: 'https://namemash.vercel.app',
+    githubUrl: 'https://github.com/andrewzyf/namemash',
+    preview: '/previews/namemash.jpg',
+    hostLabel: 'namemash.vercel.app',
+  },
+  {
     id: 'butterflychaos',
     name: 'Butterfly Chaos',
     description:
@@ -195,6 +231,7 @@ export const PROJECTS: Project[] = [
     stack: ['Three.js', 'HTML5', 'JavaScript'],
     url: 'https://minecraft2-alpha.vercel.app',
     githubUrl: 'https://github.com/andrewzyf/minecraft2.0',
+    mobileUrl: 'https://minecraft2mobile.vercel.app',
     preview: '/previews/minecraft2.jpg',
     hostLabel: 'minecraft2-alpha.vercel.app',
   },
@@ -319,27 +356,11 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     stack: ['TypeScript', 'Android'],
   },
   {
-    id: 'namemash',
-    name: 'NameMash',
-    summary: 'Pairwise Elo ranking platform for names and fictional contenders.',
-    status: 'Offline Deployment',
-    githubUrl: 'https://github.com/andrewzyf/namemash',
-    stack: ['React', 'Supabase', 'Vite'],
-  },
-  {
     id: 'stochio',
     name: 'Stochio',
     summary: 'Private user-owned MCP context-handoff layer between AI assistants.',
     status: 'Local / Source Only',
     githubUrl: 'https://github.com/andrewzyf/Stochio',
     stack: ['MCP SDK', 'TypeScript', 'Zod'],
-  },
-  {
-    id: 'enieslobby',
-    name: 'Enies Lobby 3D',
-    summary: 'Walkable 3D One Piece judicial island built for quiet exploration.',
-    status: 'Local / Source Only',
-    githubUrl: 'https://github.com/andrewzyf/enieslobby',
-    stack: ['Three.js', 'HTML5'],
   },
 ];
