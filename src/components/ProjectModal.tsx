@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowUpRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Film,
   Github,
   Globe,
@@ -23,6 +25,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [viewMode, setViewMode] = useState<'video' | 'photos'>('video');
   const [activeShot, setActiveShot] = useState(0);
 
+  const shots = project?.gallery?.length
+    ? project.gallery
+    : project
+      ? [project.preview]
+      : [];
+
   useEffect(() => {
     setViewMode('video');
     setActiveShot(0);
@@ -31,7 +39,15 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
   useEffect(() => {
     if (!project) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+      } else if (viewMode === 'photos' && shots.length > 1) {
+        if (e.key === 'ArrowRight') {
+          setActiveShot((prev) => (prev + 1) % shots.length);
+        } else if (e.key === 'ArrowLeft') {
+          setActiveShot((prev) => (prev - 1 + shots.length) % shots.length);
+        }
+      }
     };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -40,13 +56,15 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, onClose, viewMode, shots.length]);
 
-  const shots = project?.gallery?.length
-    ? project.gallery
-    : project
-      ? [project.preview]
-      : [];
+  const handlePrevShot = () => {
+    setActiveShot((prev) => (prev - 1 + shots.length) % shots.length);
+  };
+
+  const handleNextShot = () => {
+    setActiveShot((prev) => (prev + 1) % shots.length);
+  };
 
   return (
     <AnimatePresence>
@@ -129,7 +147,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             </div>
 
-            {/* Media Stage: Short Demo Video + Photos */}
+            {/* Media Stage: Demo Video + Multi-Photo Gallery */}
             <div className="p-5 sm:p-7">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="inline-flex items-center p-1 rounded-full bg-white/[0.05] border border-white/[0.08]">
@@ -160,27 +178,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
 
                 {shots.length > 1 && viewMode === 'photos' && (
-                  <div className="flex items-center gap-2">
-                    {shots.map((shot, idx) => (
-                      <button
-                        key={shot}
-                        type="button"
-                        onClick={() => setActiveShot(idx)}
-                        aria-label={`Photo ${idx + 1}`}
-                        className={`h-10 w-16 rounded-lg overflow-hidden border transition-all cursor-pointer ${
-                          activeShot === idx
-                            ? 'border-[#5E6AD2] ring-2 ring-[#5E6AD2]/40'
-                            : 'border-white/[0.12] opacity-60 hover:opacity-100'
-                        }`}
-                      >
-                        <img
-                          src={shot}
-                          alt=""
-                          className="h-full w-full object-cover"
-                        />
-                      </button>
-                    ))}
-                  </div>
+                  <span className="font-mono text-xs text-[#9A9FA8]">
+                    {activeShot + 1} / {shots.length}
+                  </span>
                 )}
               </div>
 
@@ -188,16 +188,67 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               {viewMode === 'video' ? (
                 <DemoReelPlayer project={project} shots={shots} />
               ) : (
-                <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#121218] border border-white/[0.1]">
-                  <motion.img
-                    key={shots[activeShot]}
-                    src={shots[activeShot]}
-                    alt={`${project.name} photo ${activeShot + 1}`}
-                    initial={{ opacity: 0, scale: 1.02 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="h-full w-full object-cover object-top"
-                  />
+                <div>
+                  <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#121218] border border-white/[0.1]">
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={shots[activeShot]}
+                        src={shots[activeShot]}
+                        alt={`${project.name} photo ${activeShot + 1}`}
+                        initial={{ opacity: 0, scale: 1.015 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </AnimatePresence>
+
+                    {shots.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={handlePrevShot}
+                          aria-label="Previous photo"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 hover:bg-black/80 border border-white/15 text-white backdrop-blur-sm transition-colors cursor-pointer"
+                        >
+                          <ChevronLeft className="h-5 w-5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleNextShot}
+                          aria-label="Next photo"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 hover:bg-black/80 border border-white/15 text-white backdrop-blur-sm transition-colors cursor-pointer"
+                        >
+                          <ChevronRight className="h-5 w-5" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Multi-Photo Thumbnail Strip */}
+                  {shots.length > 1 && (
+                    <div className="mt-3 flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
+                      {shots.map((shot, idx) => (
+                        <button
+                          key={shot}
+                          type="button"
+                          onClick={() => setActiveShot(idx)}
+                          aria-label={`View photo ${idx + 1}`}
+                          className={`relative shrink-0 h-14 w-24 sm:h-16 sm:w-28 rounded-xl overflow-hidden border transition-all cursor-pointer ${
+                            activeShot === idx
+                              ? 'border-white ring-2 ring-white/30 opacity-100'
+                              : 'border-white/[0.1] opacity-55 hover:opacity-90'
+                          }`}
+                        >
+                          <img
+                            src={shot}
+                            alt=""
+                            className="h-full w-full object-cover object-top"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
 

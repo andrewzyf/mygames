@@ -8,12 +8,14 @@ interface DemoReelPlayerProps {
   shots: string[];
 }
 
-const TOTAL_DURATION_MS = 8200;
-const SCENE_1_END = 2800; // Clean app view + minimal title caption
-const SCENE_2_END = 5600; // Clean app view (2nd shot if available) + minimal 1-line tagline
-// 5600..8200 -> Scene 3: Simple dark end-card (clean title + clickable website)
+const MS_PER_PHOTO = 2600;
+const END_CARD_MS = 2600;
 
 export function DemoReelPlayer({ project, shots }: DemoReelPlayerProps) {
+  const photos = shots.length > 0 ? shots : [project.preview];
+  const photoPhaseMs = photos.length * MS_PER_PHOTO;
+  const totalDurationMs = photoPhaseMs + END_CARD_MS;
+
   const [elapsedMs, setElapsedMs] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const lastTickRef = useRef<number | null>(null);
@@ -40,9 +42,9 @@ export function DemoReelPlayer({ project, shots }: DemoReelPlayerProps) {
 
       setElapsedMs((prev) => {
         const next = prev + delta;
-        if (next >= TOTAL_DURATION_MS) {
+        if (next >= totalDurationMs) {
           setIsPlaying(false);
-          return TOTAL_DURATION_MS;
+          return totalDurationMs;
         }
         return next;
       });
@@ -52,15 +54,27 @@ export function DemoReelPlayer({ project, shots }: DemoReelPlayerProps) {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [isPlaying]);
+  }, [isPlaying, totalDurationMs]);
 
-  const progress = Math.min(elapsedMs / TOTAL_DURATION_MS, 1);
-  const isEnded = elapsedMs >= TOTAL_DURATION_MS;
-  const scene: 1 | 2 | 3 =
-    elapsedMs < SCENE_1_END ? 1 : elapsedMs < SCENE_2_END ? 2 : 3;
+  const progress = Math.min(elapsedMs / totalDurationMs, 1);
+  const isEnded = elapsedMs >= totalDurationMs;
+  const isEndCard = elapsedMs >= photoPhaseMs;
+  const photoIndex = Math.min(
+    Math.floor(elapsedMs / MS_PER_PHOTO),
+    photos.length - 1
+  );
 
-  const primaryShot = shots[0] ?? project.preview;
-  const secondaryShot = shots[1] ?? primaryShot;
+  // Rotate clean minimal captions across photos
+  const getCaption = (idx: number) => {
+    if (idx === 0) return { title: project.name, sub: project.category };
+    if (idx === 1) return { title: project.tagline, sub: null };
+    return {
+      title: project.highlights[idx - 2] ?? project.tagline,
+      sub: null,
+    };
+  };
+
+  const activeCaption = getCaption(photoIndex);
 
   const handleTogglePlay = () => {
     if (isEnded) {
@@ -79,37 +93,36 @@ export function DemoReelPlayer({ project, shots }: DemoReelPlayerProps) {
   const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    setElapsedMs(ratio * TOTAL_DURATION_MS);
+    setElapsedMs(ratio * totalDurationMs);
     setIsPlaying(true);
   };
 
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#070709] border border-white/[0.1] select-none">
-      {/* Unobstructed App Visuals (Scenes 1 & 2) */}
       <AnimatePresence mode="wait">
-        {scene !== 3 ? (
+        {!isEndCard ? (
           <motion.div
-            key={scene === 1 ? 'shot-1' : 'shot-2'}
+            key={`reel-photo-${photoIndex}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.45, ease: 'easeInOut' }}
+            transition={{ duration: 0.4, ease: 'easeInOut' }}
             className="absolute inset-0"
           >
             <motion.img
-              src={scene === 1 ? primaryShot : secondaryShot}
-              alt={`${project.name} preview`}
+              src={photos[photoIndex]}
+              alt={`${project.name} preview ${photoIndex + 1}`}
               initial={
-                scene === 1
+                photoIndex % 2 === 0
                   ? { scale: 1.0, y: '0%' }
-                  : { scale: 1.04, y: '0%' }
+                  : { scale: 1.045, y: '-0.6%' }
               }
               animate={
-                scene === 1
+                photoIndex % 2 === 0
                   ? { scale: 1.045, y: '-0.8%' }
                   : { scale: 1.0, y: '0%' }
               }
-              transition={{ duration: 3.0, ease: 'easeOut' }}
+              transition={{ duration: MS_PER_PHOTO / 1000 + 0.3, ease: 'easeOut' }}
               className="h-full w-full object-cover object-top"
             />
 
@@ -119,39 +132,37 @@ export function DemoReelPlayer({ project, shots }: DemoReelPlayerProps) {
               aria-hidden="true"
             />
 
-            {/* Minimal Clean Caption Overlay (never covers the app content) */}
+            {/* Minimal Clean Caption Overlay */}
             <div className="pointer-events-none absolute inset-x-5 sm:inset-x-7 bottom-12 overflow-hidden">
-              <AnimatePresence mode="wait">
-                {scene === 1 ? (
-                  <motion.div
-                    key="caption-title"
-                    initial={{ y: '100%', opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: '-60%', opacity: 0 }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex items-baseline gap-3"
-                  >
-                    <span className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
-                      {project.name}
-                    </span>
-                    <span className="font-mono text-xs text-white/75 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-                      {project.category}
-                    </span>
-                  </motion.div>
-                ) : (
-                  <motion.p
-                    key="caption-tagline"
-                    initial={{ y: '100%', opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: '-60%', opacity: 0 }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-base sm:text-lg font-medium tracking-[-0.015em] text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] truncate"
-                  >
-                    {project.tagline}
-                  </motion.p>
+              <motion.div
+                initial={{ y: '100%', opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                className="flex items-baseline gap-3"
+              >
+                <span
+                  className={`${
+                    photoIndex === 0
+                      ? 'text-xl sm:text-2xl font-semibold tracking-[-0.025em]'
+                      : 'text-base sm:text-lg font-medium tracking-[-0.015em]'
+                  } text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] truncate`}
+                >
+                  {activeCaption.title}
+                </span>
+                {activeCaption.sub && (
+                  <span className="font-mono text-xs text-white/75 shrink-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+                    {activeCaption.sub}
+                  </span>
                 )}
-              </AnimatePresence>
+              </motion.div>
             </div>
+
+            {/* Subtle top-right slide counter when multiple photos exist */}
+            {photos.length > 1 && (
+              <div className="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm border border-white/10 font-mono text-[10.5px] text-white/85">
+                {photoIndex + 1} / {photos.length}
+              </div>
+            )}
           </motion.div>
         ) : (
           /* Clean, Minimal End-Card: Simple Title + Website Link */

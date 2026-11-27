@@ -81,6 +81,7 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'React', 'TypeScript'],
     url: 'https://www.endrue.com',
     preview: '/previews/endrue.jpg',
+    gallery: ['/previews/endrue.jpg', '/previews/endrue-2.jpg', '/previews/endrue-3.jpg'],
     featured: true,
     hostLabel: 'endrue.com',
   },
@@ -100,6 +101,7 @@ export const PROJECTS: Project[] = [
     url: 'https://3datelier.vercel.app',
     githubUrl: 'https://github.com/andrewzyf/atelier',
     preview: '/previews/atelier.jpg',
+    gallery: ['/previews/atelier.jpg', '/previews/atelier-2.jpg'],
     hostLabel: '3datelier.vercel.app',
   },
   {
@@ -118,6 +120,7 @@ export const PROJECTS: Project[] = [
     url: 'https://alychess.vercel.app',
     githubUrl: 'https://github.com/andrewzyf/alychess',
     preview: '/previews/alychess.jpg',
+    gallery: ['/previews/alychess.jpg', '/previews/alychess-2.jpg'],
     hostLabel: 'alychess.vercel.app',
   },
   {
@@ -174,6 +177,7 @@ export const PROJECTS: Project[] = [
     url: 'https://spidermansim.vercel.app',
     githubUrl: 'https://github.com/andrewzyf/spider',
     preview: '/previews/spider.jpg',
+    gallery: ['/previews/spider.jpg', '/previews/spider-2.jpg'],
     hostLabel: 'spidermansim.vercel.app',
   },
   {
@@ -192,6 +196,7 @@ export const PROJECTS: Project[] = [
     url: 'https://lozzify.vercel.app',
     githubUrl: 'https://github.com/andrewzyf/lozzify',
     preview: '/previews/lozzify.jpg',
+    gallery: ['/previews/lozzify.jpg', '/previews/lozzify-2.jpg'],
     hostLabel: 'lozzify.vercel.app',
   },
   {
@@ -210,6 +215,7 @@ export const PROJECTS: Project[] = [
     url: 'https://nyc-mu-flame.vercel.app',
     githubUrl: 'https://github.com/andrewzyf/Nyc',
     preview: '/previews/nyc.jpg',
+    gallery: ['/previews/nyc.jpg', '/previews/nyc-2.jpg'],
     hostLabel: 'nyc-mu-flame.vercel.app',
   },
   {
@@ -228,6 +234,7 @@ export const PROJECTS: Project[] = [
     url: 'https://inktracks.vercel.app',
     githubUrl: 'https://github.com/andrewzyf/Inktrack',
     preview: '/previews/inktrack.jpg',
+    gallery: ['/previews/inktrack.jpg', '/previews/inktrack-2.jpg'],
     hostLabel: 'inktracks.vercel.app',
   },
   {
@@ -301,6 +308,7 @@ export const PROJECTS: Project[] = [
     stack: ['React', 'TypeScript', 'Tailwind'],
     url: 'https://connectuga.vercel.app',
     preview: '/previews/connectuga.jpg',
+    gallery: ['/previews/connectuga.jpg', '/previews/connectuga-2.jpg'],
     hostLabel: 'connectuga.vercel.app',
   },
   {
@@ -319,6 +327,7 @@ export const PROJECTS: Project[] = [
     url: 'https://mp3wanda.vercel.app',
     githubUrl: 'https://github.com/andrewzyf/Mp3wanda',
     preview: '/previews/mp3wanda.jpg',
+    gallery: ['/previews/mp3wanda.jpg', '/previews/mp3wanda-2.jpg'],
     hostLabel: 'mp3wanda.vercel.app',
   },
   {
@@ -337,6 +346,7 @@ export const PROJECTS: Project[] = [
     url: 'https://marineford-five.vercel.app',
     githubUrl: 'https://github.com/andrewzyf/marineford',
     preview: '/previews/marineford.jpg',
+    gallery: ['/previews/marineford.jpg', '/previews/marineford-2.jpg'],
     hostLabel: 'marineford-five.vercel.app',
   },
   {
@@ -355,6 +365,7 @@ export const PROJECTS: Project[] = [
     url: 'https://andrewzyf.github.io/water7/',
     githubUrl: 'https://github.com/andrewzyf/water7',
     preview: '/previews/water7.jpg',
+    gallery: ['/previews/water7.jpg', '/previews/water7-2.jpg'],
     hostLabel: 'andrewzyf.github.io/water7',
   },
   {
@@ -373,6 +384,7 @@ export const PROJECTS: Project[] = [
     url: 'https://andrewzyf.github.io/enieslobby/',
     githubUrl: 'https://github.com/andrewzyf/enieslobby',
     preview: '/previews/enieslobby.jpg',
+    gallery: ['/previews/enieslobby.jpg', '/previews/enieslobby-2.jpg'],
     hostLabel: 'andrewzyf.github.io/enieslobby',
   },
   {
@@ -409,6 +421,7 @@ export const PROJECTS: Project[] = [
     url: 'https://uncstats.vercel.app',
     githubUrl: 'https://github.com/andrewzyf/Uncstats',
     preview: '/previews/uncstats.jpg',
+    gallery: ['/previews/uncstats.jpg', '/previews/uncstats-2.jpg'],
     hostLabel: 'uncstats.vercel.app',
   },
   {
@@ -427,6 +440,7 @@ export const PROJECTS: Project[] = [
     url: 'https://butterflychaos.vercel.app',
     githubUrl: 'https://github.com/andrewzyf/butterflychaos',
     preview: '/previews/butterflychaos.jpg',
+    gallery: ['/previews/butterflychaos.jpg', '/previews/butterflychaos-2.jpg'],
     hostLabel: 'butterflychaos.vercel.app',
   },
   {
@@ -445,6 +459,7 @@ export const PROJECTS: Project[] = [
     url: 'https://clashroyale-nu.vercel.app',
     githubUrl: 'https://github.com/andrewzyf/clashroyale',
     preview: '/previews/clashroyale.jpg',
+    gallery: ['/previews/clashroyale.jpg', '/previews/clashroyale-2.jpg'],
     hostLabel: 'clashroyale-nu.vercel.app',
   },
   {
@@ -464,6 +479,7 @@ export const PROJECTS: Project[] = [
     githubUrl: 'https://github.com/andrewzyf/minecraft2.0',
     mobileUrl: 'https://minecraft2mobile.vercel.app',
     preview: '/previews/minecraft2.jpg',
+    gallery: ['/previews/minecraft2.jpg', '/previews/minecraft2-2.jpg'],
     hostLabel: 'minecraft2-alpha.vercel.app',
   },
   {
@@ -483,6 +499,7 @@ export const PROJECTS: Project[] = [
     githubUrl: 'https://github.com/andrewzyf/spiderman',
     mobileUrl: 'https://spidermanmobile.vercel.app',
     preview: '/previews/spiderman.jpg',
+    gallery: ['/previews/spiderman.jpg', '/previews/spiderman-2.jpg', '/previews/spiderman-mobile.jpg'],
     hostLabel: 'spiderman-dusky.vercel.app',
   },
   {
@@ -502,6 +519,7 @@ export const PROJECTS: Project[] = [
     githubUrl: 'https://github.com/andrewzyf/minecraft',
     mobileUrl: 'https://minecraftmobile.vercel.app',
     preview: '/previews/minecraft.jpg',
+    gallery: ['/previews/minecraft.jpg', '/previews/minecraft-2.jpg', '/previews/minecraft-mobile.jpg'],
     hostLabel: 'minecraft-ashy-rho.vercel.app',
   },
   {
@@ -520,6 +538,7 @@ export const PROJECTS: Project[] = [
     url: 'https://moneyapp-plum.vercel.app',
     githubUrl: 'https://github.com/andrewzyf/moneyapp',
     preview: '/previews/moneyapp.jpg',
+    gallery: ['/previews/moneyapp.jpg', '/previews/moneyapp-2.jpg'],
     hostLabel: 'moneyapp-plum.vercel.app',
   },
   {
@@ -538,6 +557,7 @@ export const PROJECTS: Project[] = [
     url: 'https://fortify-six-eta.vercel.app',
     githubUrl: 'https://github.com/andrewzyf/fortify',
     preview: '/previews/fortify.jpg',
+    gallery: ['/previews/fortify.jpg', '/previews/fortify-2.jpg'],
     hostLabel: 'fortify-six-eta.vercel.app',
   },
   {
